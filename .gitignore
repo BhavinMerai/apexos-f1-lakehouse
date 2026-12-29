@@ -1,0 +1,42 @@
+#Virtual environment
+.venv/
+venv/
+ENV/
+
+#Python cache and bytecode
+__pycache__/
+*.py[codz]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+
+#Environment variable
+.env
+*.env
+*.env.*
+!.env.example
+
+#Docker logs
+*.log
+docker/volumes/
+
+#Local landing and raw files
+landing_zone/
+~$*.xlsx
+~$*.xls
+
+
+# Local Spark & Delta Lake runtime artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+checkpoints/
+delta-lake/
+
+# Databricks CLI state
+.databricks/
+

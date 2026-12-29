@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apexos"
+version = "0.1.0"
+description = "APEXOS F1 lakehouse data engineering pipeline"
+requires-python = ">=3.11, <3.15"
+dependencies = [
+    "pyspark>=4.2.0,<4.4.0",
+    "delta-spark>=4.4.0,<4.6.0",
+    "requests",
+    "openpyxl",
+    "pandas>=2.0.0,<3.0.0",
+    "faker",
+    "confluent-kafka",
+    "psycopg2-binary",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
