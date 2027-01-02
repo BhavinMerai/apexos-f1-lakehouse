@@ -1,0 +1,59 @@
+bundle:
+  name: apexos_f1_lakehouse
+
+include:
+  - resources/*.yml
+
+sync:
+  paths:
+    - ../src/apexos
+
+variables:
+  catalog:
+    description: Target Unity Catalog name for the environment
+    default: apexos_dev
+  adls_root_path:
+    description: ADLS Gen2 base ABFSS URI for Bronze, Silver, Gold and checkpoints
+    default: abfss://lakehouse@stapexosdevplaceholder.dfs.core.windows.net
+  node_type_id:
+    description: Compute VM SKU for classic job cluster (serverless used where supported)
+    default: Standard_DS3_v2
+  num_workers:
+    description: Worker node count (0 = single-node cluster for dev cost control)
+    default: 0
+  warehouse_size:
+    description: SQL Warehouse t-shirt size
+    default: 2X-Small
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: apexos_dev
+      adls_root_path: abfss://lakehouse@stapexosdevplaceholder.dfs.core.windows.net
+      node_type_id: Standard_DS3_v2
+      num_workers: 0
+      warehouse_size: 2X-Small
+
+  stage:
+    mode: production
+    workspace:
+      root_path: /Workspace/ApexOS/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: apexos_stage
+      adls_root_path: abfss://lakehouse@stapexosstageplaceholder.dfs.core.windows.net
+      node_type_id: Standard_DS3_v2
+      num_workers: 1
+      warehouse_size: 2X-Small
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/ApexOS/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: apexos_prod
+      adls_root_path: abfss://lakehouse@stapexosprodplaceholder.dfs.core.windows.net
+      node_type_id: Standard_DS4_v2
+      num_workers: 2
+      warehouse_size: Small
